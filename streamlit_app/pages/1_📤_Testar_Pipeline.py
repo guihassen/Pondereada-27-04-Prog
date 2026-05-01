@@ -1,9 +1,10 @@
 """Página de teste do pipeline com dataset customizado."""
 
+import sys
 import time
-import  sys
-from pathlib import Path
 import warnings
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -16,20 +17,18 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
-# Componentes do pipeline
+# Sobe 3 níveis a partir deste arquivo (pages -> streamlit_app -> raiz do projeto)
+root_dir = Path(__file__).resolve().parent.parent.parent
+if str(root_dir) not in sys.path:
+    sys.path.append(str(root_dir))
+
+# Componentes do pipeline (agora encontrados via raiz do projeto)
 from src.hate_pipeline.utils import stratified_split
 from src.hate_pipeline.preprocessing import Preprocessor
 from src.hate_pipeline.vectorization import Vectorizer
 from src.hate_pipeline.classification import Classifier
 
 warnings.filterwarnings("ignore")
-
-# Sobe 3 níveis a partir deste arquivo (1_Testar_Pipeline.py -> pages -> streamlit_app -> Raiz)
-root_dir = Path(__file__).resolve().parent.parent.parent
-
-# Adiciona a pasta raiz aos caminhos que o Python vasculha
-if str(root_dir) not in sys.path:
-    sys.path.append(str(root_dir))
 
 st.set_page_config(page_title="Testar Pipeline", page_icon="📤", layout="wide")
 st.title("📤 Testar Pipeline com Seu Dataset")
